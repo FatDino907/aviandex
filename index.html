@@ -346,6 +346,13 @@ svg.sbadge,svg.logo,header svg,.tab svg{overflow:visible}
 #myRecWrap .rcchosen .sbadge{display:block;flex:0 0 64px;width:64px;height:64px;aspect-ratio:1;overflow:visible;object-fit:contain}
 #myRecWrap #rcChoose{display:block;width:100%;min-height:48px;margin-top:10px;padding:10px 20px 10px 22px}
 #myRecWrap .note,#myRecWrap .rcretain{font:italic 13px/1.4 var(--fbody);color:var(--ink2);margin:8px 0 0}
+/* ===== v0.9: life stages ===== */
+.sec.ls p{margin:.4em 0}
+.lspanel{margin:6px 0 4px}
+.lsp{display:block;width:100%;height:auto;max-width:100%;object-fit:contain;border-radius:6px;background:var(--paper2)}
+.lscap{display:grid;gap:4px;margin:3px 0 8px!important;font-style:italic;font-size:12px;line-height:1.25;color:var(--mute);text-align:center}
+.lscap span{padding:0 2px;overflow-wrap:anywhere}
+.sec.ls .lsmix{font-style:italic}
 </style>
 </head>
 <body>
@@ -529,7 +536,7 @@ svg.sbadge,svg.logo,header svg,.tab svg{overflow:visible}
   <div class="jpage">
     <h2>About <span data-app-name>BirdDex</span></h2>
     <p><b data-app-name>BirdDex</b> is a <b>placeholder working title</b> for Elizabeth’s Southeast Alaska Bird Watching &amp; Migration field guide. It is part of the <i>Home Sweet Strawberry Hills</i> companion app family with ShroomDex and the wild plant &amp; berry guide.</p>
-    <div class="sec"><h4><svg><use href="#i-journal"/></svg>In this version (v0.8)</h4><ul><li><b>New in v0.8:</b> replay your recording or uploaded clip in Sound ID and compare it with any bird’s real call before deciding. Recordings stay on your device and are not saved with sightings.</li><li><b>New in v0.7:</b> the Sightings Map now matches ShroomDex — Esri satellite imagery, a red “you are here” dot, a Locate me button, and round photo pins that scale with zoom and group nearby sightings. Tap a pin to see the sighting and hear the bird’s call.</li><li>Dex · Identify · Map · Settings navigation, matching the ShroomDex family</li><li><b>New in v0.6:</b> tap ▶ Hear Call to play a real recorded call example for every bird — on Voice / Call matches in Identify, in Claude results, and on each Dex card and bird page</li><li>24 Ketchikan birds with photos, painted species badges, field ID, habitat, calls, voice cues and best local viewing spots</li><li>Season, habitat and “Right now” filters, plus the month-by-month Ketchikan migration calendar</li><li>Identify: photo ID (1–3 photos), video ID that combines still frames with the bird-call sound and spectrogram, and sound-only call ID with an offline Acoustic Call Helper</li><li>Ketchikan GPS Sightings Map &amp; Log with your life-list checklist, saved offline</li><li>No-crop framing so every photo and illustration sits fully inside its frame</li><li>v0.5: uploaded photos and videos are read like ShroomDex — the capture date, season and GPS come from the file itself (EXIF / video metadata), shown on Identify, used in the Claude prompt, and auto-pinned on the Sightings Map. Your phone’s current location is never substituted.</li></ul></div>
+    <div class="sec"><h4><svg><use href="#i-journal"/></svg>In this version (v0.9)</h4><ul><li><b>New in v0.9:</b> each bird’s page has a Life stages section with notes on the nestling or downy chick, the fledgling or juvenile, immature plumage where it occurs, and adult male, female, and seasonal plumage, plus the stage easiest to mix up and a side-by-side picture of the stages. Photo and video Identify now consider age, sex, and season, and say which stage it sees when that matters.</li><li><b>New in v0.8:</b> replay your recording or uploaded clip in Sound ID and compare it with any bird’s real call before deciding. Recordings stay on your device and are not saved with sightings.</li><li><b>New in v0.7:</b> the Sightings Map now matches ShroomDex — Esri satellite imagery, a red “you are here” dot, a Locate me button, and round photo pins that scale with zoom and group nearby sightings. Tap a pin to see the sighting and hear the bird’s call.</li><li>Dex · Identify · Map · Settings navigation, matching the ShroomDex family</li><li><b>New in v0.6:</b> tap ▶ Hear Call to play a real recorded call example for every bird — on Voice / Call matches in Identify, in Claude results, and on each Dex card and bird page</li><li>24 Ketchikan birds with photos, painted species badges, field ID, habitat, calls, voice cues and best local viewing spots</li><li>Season, habitat and “Right now” filters, plus the month-by-month Ketchikan migration calendar</li><li>Identify: photo ID (1–3 photos), video ID that combines still frames with the bird-call sound and spectrogram, and sound-only call ID with an offline Acoustic Call Helper</li><li>Ketchikan GPS Sightings Map &amp; Log with your life-list checklist, saved offline</li><li>No-crop framing so every photo and illustration sits fully inside its frame</li><li>v0.5: uploaded photos and videos are read like ShroomDex — the capture date, season and GPS come from the file itself (EXIF / video metadata), shown on Identify, used in the Claude prompt, and auto-pinned on the Sightings Map. Your phone’s current location is never substituted.</li></ul></div>
     <div class="sec"><h4><svg><use href="#i-wing"/></svg>Coming later</h4><ul><li>Migration alerts before spring and fall peaks</li><li>Links from the book’s seasonal Field Notes pages via QR codes</li></ul></div>
     <div class="sec warn"><h4><svg><use href="#i-safety"/></svg>Respect wildlife</h4><p>Watch from a distance, keep dogs leashed near nesting birds and tide flats, and never disturb nests.</p></div>
     <p class="note">Timelines are typical patterns for the Ketchikan area and shift a little from year to year.</p>
@@ -551,7 +558,7 @@ svg.sbadge,svg.logo,header svg,.tab svg{overflow:visible}
 /* ===== APP NAME (placeholder working title) =====
    Elizabeth has not chosen the final name yet. To rename the app everywhere,
    change "name" below (and set workingTitle to false once the name is final). */
-const APP_CONFIG = { name: "BirdDex", workingTitle: true, subtitle: "Southeast Alaska Birds & Migration · Ketchikan", version: "0.8", storageKey: "birddex" };
+const APP_CONFIG = { name: "BirdDex", workingTitle: true, subtitle: "Southeast Alaska Birds & Migration · Ketchikan", version: "0.9", storageKey: "birddex" };
 const CREDITS = {"rufous": "VJAnderson, CC BY-SA 4.0, via Wikimedia Commons", "eagle": "Andy Morffew from Itchen Abbas, Hampshire, UK, CC BY 2.0, via Wikimedia Commons", "varied": "Rhododendrites, CC BY-SA 4.0, via Wikimedia Commons", "wren": "Eleanor Briccetti, CC BY-SA 2.0, via Wikimedia Commons", "crane": "JeffreyGammon, CC BY 4.0, via Wikimedia Commons", "murrelet": "Oregon State University, CC BY-SA 2.0, via Wikimedia Commons", "heron": "DallasPenner, CC BY-SA 4.0, via Wikimedia Commons", "jay": "Noel Reynolds, CC BY 2.0, via Wikimedia Commons", "raven": "Frank Schulenburg, CC BY-SA 4.0, via Wikimedia Commons", "chickadee": "VJAnderson, CC BY-SA 4.0, via Wikimedia Commons", "scoter": "Chuck Homler, Focus On Wildlife, CC BY-SA 4.0, via Wikimedia Commons", "harlequin": "Chuck Homler d/b/a Focus On Wildlife, CC BY-SA 4.0, via Wikimedia Commons", "siskin": "Cephas, CC BY-SA 3.0, via Wikimedia Commons", "dipper": "Polinova, CC BY-SA 4.0, via Wikimedia Commons", "kingfisher": "JeffreyGammon, CC BY-SA 4.0, via Wikimedia Commons", "hermit": "Rhododendrites, CC BY-SA 4.0, via Wikimedia Commons", "junco": "Cephas, CC BY-SA 3.0, via Wikimedia Commons", "kinglet": "Chuck Homler, Focus On Wildlife, CC BY-SA 4.0, via Wikimedia Commons", "fiddle": "The Cosmonaut, CC BY-SA 2.5 ca, via Wikimedia Commons", "salmonberry": "CC0, via Wikimedia Commons", "blueberry": "Walter Siegmund, CC BY-SA 3.0, via Wikimedia Commons", "huckle": "Walter Siegmund, CC BY 2.5, via Wikimedia Commons", "bogcran": "Christian Fischer, CC BY-SA 3.0, via Wikimedia Commons", "hbcran": "Dave Powell, USDA Forest Service, Public domain, via Wikimedia Commons", "nagoon": "Ztaffanb, Public domain, via Wikimedia Commons", "rose": "Walter Siegmund, CC BY 2.5, via Wikimedia Commons", "devilsclub": "Walter Siegmund, CC BY-SA 3.0, via Wikimedia Commons", "fireweed": "kallerna, CC BY-SA 3.0, via Wikimedia Commons", "hemlock": "The original uploader was Menchi at English Wikipedia., CC BY-SA 3.0, via Wikimedia Commons", "seabean": "jkirkhart35, CC BY 2.0, via Wikimedia Commons", "nettle": "Frank Vincentz, CC BY-SA 3.0, via Wikimedia Commons", "labtea": "Ryan Hodnett, CC BY-SA 4.0, via Wikimedia Commons", "skunk": "Martin Bravenboer, Public domain, via Wikimedia Commons", "hellebore": "User:SB_Johnny, CC BY-SA 3.0, via Wikimedia Commons", "baneberry": "Walter Siegmund, CC BY-SA 3.0, via Wikimedia Commons", "merganser": "Bengt Nyman from Vaxholm, Sweden, CC BY 2.0, via Wikimedia Commons", "robin": "Rhododendrites, CC BY-SA 4.0, via Wikimedia Commons", "sparrow": "Rhododendrites, CC BY-SA 4.0, via Wikimedia Commons", "oyc": "Charles J. Sharp, CC BY-SA 4.0, via Wikimedia Commons", "loon": "John Picken from Chicago, USA, CC BY 2.0, via Wikimedia Commons", "sapsucker": "Kevin Cole from Pacific Coast, USA, CC BY 2.0, via Wikimedia Commons"};
 
 const BIRDS = [
@@ -1107,6 +1114,147 @@ function renderGuide(){
   $$("#grid .tile").forEach(b=>b.onclick=()=>openBird(b.dataset.id));
   $("#lifecount").textContent = seen.size+" / "+BIRDS.length+" logged";
 }
+/* ===================== v0.9: life stages ===================== */
+const LIFE = {
+rufous:{caps:["Nestling","Juvenile / female","Immature male","Adult male"],
+ nest:"Naked apart from sparse gray down along the back, eyes closed, in a tiny cup nest.",
+ juv:"Young birds look like adult females: greenish above, rusty-washed flanks, rusty patches in the green tail, and a throat with small speckles.",
+ imm:"Immature males often look messy while adult feathers come in, with rusty-washed sides and a spot of orange growing on the throat.",
+ adult:"Adult males glow copper-orange on the back and belly with a vivid iridescent red-orange throat. Adult females are green above with rufous-washed flanks, rufous patches in the tail, and often a spot of orange on the throat.",
+ mix:"Females and young birds, which look alike. They are hard to tell from female or immature Allen’s Hummingbirds; the broad outer tail feathers help separate them."},
+eagle:{caps:["Downy nestling","Juvenile","Immature (about 2nd–3rd year)","Adult"],
+ nest:"Covered with light-gray down, with brown eyes and pink skin at the gape and legs, in a huge stick nest.",
+ juv:"Mostly dark brown, with brown-and-white mottled wings and a mottled tail with a dark band at the tip. The amount of white varies a lot.",
+ imm:"Strongly mottled brown and white. Second-year birds often show a mostly white belly with brown mottling, a brown chest, and a brown mask behind the eye. By the fourth year they look like adults but keep some brown feathers on the whitish head.",
+ adult:"White head and tail, dark brown body and wings, and a bright yellow bill and legs, reached at about 4½ to 5½ years. Sexes look alike; females are larger.",
+ mix:"Dark-headed young and immature birds, which can be mistaken for a Golden Eagle."},
+varied:{caps:["Nestling","Juvenile","Adult female","Adult male"],
+ nest:"Eyes closed, body mostly bare with sparse patches of gray down.",
+ juv:"Looks like a female but with a paler eyebrow and a dingy grayish breast with spotting. It keeps the adult orange wing pattern.",
+ adult:"Males are dark slate blue-gray above with a rich burnt-orange breast, a bold black breast band, an orange eyebrow, and orange wing bars. Females have the same pattern but are paler and grayer-brown, with a fainter breast band.",
+ mix:"Juveniles, whose spotted breast can suggest a young American Robin."},
+wren:{caps:["Nestlings","Juvenile","Adult"],
+ nest:"Naked with only a few straggly down feathers.",
+ juv:"Fledglings are tiny brown wrens with the short tail cocked up, much like the adults.",
+ adult:"Tiny, round, and dark brown with fine barring and a very short tail cocked straight up. Sexes look alike.",
+ mix:"Any small brown wren seen quickly in dark forest cover; the very short cocked tail and fine barring are the best clues."},
+crane:{caps:["Downy colt","Juvenile","Adult"],
+ nest:"Well developed and active, covered in yellowish to brown down, with a straight pinkish bill.",
+ juv:"Gray and rusty brown, without the pale cheek or red crown. Immature birds have a rusty crown and back of the neck and more rusty color on the back and wings.",
+ adult:"Slate gray, sometimes with a rusty wash on the upperparts, with a pale cheek and red skin on the crown. Sexes look alike.",
+ mix:"Juveniles without the red crown, especially at a distance, when the crane shape (straight neck in flight, bustle over the tail) matters most."},
+murrelet:{caps:["Downy chick","Breeding adult","Winter adult"],
+ nest:"Covered in down and able to walk, but stays in the nest on a mossy old-growth branch. The young molt into juvenile plumage before leaving the nest and flying to the sea.",
+ juv:"At sea, nonbreeding adults and immatures look alike: dark above and white below with a white collar.",
+ adult:"Breeding adults are warm brown above and mottled brown and off-white below. In winter they are dark gray above and white below, with a white collar, a white patch between the bill and eye, and a white bar near the shoulder. Sexes look alike.",
+ mix:"Breeding-plumage birds, whose all-over brown mottling looks very different from the crisp winter plumage. In Alaska, compare with Kittlitz’s Murrelet."},
+heron:{caps:["Nestling","Immature","Adult"],
+ nest:"Covered in pale gray down, with bluish eyes open.",
+ juv:"Young birds are duller than adults and lack the long plumes.",
+ adult:"Blue-gray, with a whitish face, a wide black stripe over the eye running into black plumes, and shaggy plumes on the chest and back. Breeding birds have denser plumes.",
+ mix:"Young birds, which are duller; the heron shape and slow flight with the neck folded in help at any age."},
+jay:{caps:["Nestling","Juvenile","Adult"],
+ nest:"Naked, with pink skin, in a stick nest.",
+ juv:"Looks similar to the adult but has a smaller crest and is often paler gray.",
+ adult:"Deep blue body, tall black crest, and blackish head, with dark barring on the blue wings and tail. Sexes look alike.",
+ mix:"Juveniles with a short crest, which can look less obviously like the crested adult."},
+raven:{caps:["Nestling","Juvenile","Adult"],
+ nest:"Naked except for sparse tufts of grayish down, eyes closed.",
+ juv:"Browner than the all-black adult, especially on the breast and chest.",
+ adult:"Large and glossy black, with a very heavy bill, shaggy throat feathers, and a wedge-shaped tail. Sexes look alike.",
+ mix:"Browner juveniles, which can look less raven-like; size, the heavy bill, and the wedge tail still help."},
+chickadee:{caps:["Nestling","Fledgling","Adult"],
+ nest:"Naked except for sparse tufts of down, eyes closed.",
+ juv:"Fledglings look much like adults, with the brown cap, dark bib, white cheeks, and chestnut back.",
+ adult:"Dark chocolate-brown cap and bib, bright white cheeks, rich chestnut back and sides, and gray wings. Sexes look alike.",
+ mix:"No strongly different young plumage is described for this species; use the chestnut back and white cheeks at any age."},
+scoter:{caps:["Downy duckling","Juvenile","Adult female","Adult male"],
+ nest:"Downy, with eyes open; ducklings leave the nest soon after they dry and feed themselves.",
+ juv:"Young birds resemble the adult female, dark brown with pale face patches.",
+ adult:"Females are dark sooty brown with two whitish patches on the face and a dark gray bill. Adult males are jet black with white patches on the forehead and nape and a swollen orange, white, and black bill.",
+ mix:"Females and young birds, which look alike and can be confused with other female scoters; the bulky bill with a squarish base helps."},
+harlequin:{caps:["Downy duckling","Juvenile","Adult female","Adult male"],
+ nest:"Covered in down and able to leave the nest soon after hatching.",
+ juv:"Brownish, with white facial markings like the adult female, especially the cheek spot.",
+ adult:"Females are grayish-brown with white around the bill and eye and a neat white spot on the rear cheek. Breeding males are slate blue with bold white stripes and spots, chestnut sides, and a white crescent in front of the eye.",
+ mix:"Females and young, which look alike; compared with scoters they are smaller with a much shorter bill."},
+siskin:{caps:["Nestling","Juvenile","Adult"],
+ nest:"Helpless, eyes closed, with dark gray down on the head and back.",
+ juv:"Looks similar to the adult but has buffy edging on the wing feathers.",
+ adult:"Small, slender, and heavily streaked brown, with a sharply pointed bill and yellow flashes in the wings and tail.",
+ mix:"Streaked birds of any age can suggest a sparrow; look for the pointed bill, plain face, and yellow in the wings and tail."},
+dipper:{caps:["Nestling","Juvenile","Adult"],
+ nest:"Helpless, with only sparse down.",
+ juv:"Similar to the adult, but with faintly barred underparts, pale edgings on the wings, and a pale yellowish bill.",
+ adult:"Chunky, slate gray all over, with a short tail, a dark bill, and white eyelids that flash when it blinks. Sexes look alike.",
+ mix:"Juveniles, whose barred underparts and pale bill differ from the plain gray adult."},
+kingfisher:{caps:["Nestling","Juvenile","Adult male","Adult female"],
+ nest:"Helpless, with bare pink skin, a blackish bill, and closed eyes, in a bank burrow.",
+ juv:"Shows irregular rusty spotting in the breast band; the upper breast band is a mix of rufous and slate gray.",
+ adult:"Blue-gray above with a shaggy crest, white collar, and one blue breast band. Females also have a broad rusty band on the belly and rusty flanks.",
+ mix:"Juveniles, whose rusty-spotted breast band can make a young male look like a female."},
+hermit:{caps:["Nestling","Juvenile","Adult"],
+ nest:"Helpless, eyes closed, with just a few tufts of dark gray down.",
+ juv:"Brownish gray above, with spotting on the back and wings.",
+ adult:"Brown above with a contrasting reddish-brown tail, a spotted buff-white breast, and a thin eye-ring. Sexes look alike.",
+ mix:"Juveniles with a spotted back, which can be confused with other young spotted thrushes; the reddish tail is the best clue."},
+junco:{caps:["Nestlings","Juvenile","Adult female","Adult male"],
+ nest:"Naked except for dark gray down on the back, eyes closed.",
+ juv:"Streaky brown at first, but already shows the white outer tail feathers.",
+ adult:"Oregon form: males have a solid black or slaty hood, chestnut back, and rusty sides. Females are paler, with a grayish hood and browner back and sides. All have a pink bill and white outer tail feathers.",
+ mix:"Streaky juveniles, which can be mistaken for sparrows until they gain adult plumage; the white outer tail feathers help."},
+kinglet:{caps:["Nestling","Juvenile","Adult female","Adult male"],
+ nest:"Helpless, bumblebee-sized, naked except for tufts of down on top of the head.",
+ juv:"Looks like a messy adult without the head stripes and crown colors.",
+ adult:"Olive-gray with a bold white eyebrow. The crown patch is all yellow on females and yellow with an orange center on males.",
+ mix:"Juveniles without crown stripes, which lack the adult’s best field mark."},
+merganser:{caps:["Downy duckling","Juvenile","Adult female","Adult male"],
+ nest:"Well developed, covered with white, brown, tawny, and reddish down, with a brown eye stripe.",
+ juv:"Similar to the adult female, with a gray body and rusty head. Immature males show a mix of female and adult male features.",
+ adult:"Females are gray with a bright rusty crested head and a clean white chin. Adult males have a dark green head, white body, black back, and thin red bill. From late summer to mid-autumn, males wear a female-like plumage.",
+ mix:"Females, juveniles, and males in late-summer plumage, which all look gray with rusty heads; compare with the female Red-breasted Merganser."},
+robin:{caps:["Nestling","Juvenile","Adult female","Adult male"],
+ nest:"Helpless, mostly naked with sparse whitish down.",
+ juv:"Heavily spotted below and mottled on the back, with pale marks on the face and a reddish tinge on the chest.",
+ adult:"Gray-brown above with an orange to brick-red breast. Males usually have a blacker head and richer color; females are paler, with heads that contrast less with the back.",
+ mix:"Spotted juveniles, which look little like the red-breasted adult; look for the reddish tinge on the chest."},
+sparrow:{caps:["Nestlings","Juvenile","Adult"],
+ nest:"Naked with sparse blackish down, eyes closed.",
+ juv:"Generally drabber and buffier than the adult, with less distinct stripes on the head.",
+ adult:"Streaky brown, with a striped face, a long rounded tail, and heavy breast streaks that usually meet in a central spot.",
+ mix:"Drab juveniles with weak head stripes, which can be confused with other young streaky sparrows."},
+oyc:{caps:["Downy chick","Juvenile","Adult"],
+ nest:"Downy and active, able to leave the nest as soon as the down dries; gray and brown down above with white down underneath.",
+ juv:"Brownish overall, with a dark dusky tip on the outer part of the bill.",
+ adult:"Blackish, browner on the back, with a long straight bright orange-red bill, a yellow eye ringed with red, and pale pink legs. Sexes look alike.",
+ mix:"Juveniles, whose browner plumage and dark-tipped bill differ from the adult."},
+loon:{caps:["Downy chick","Juvenile (first winter)","Winter adult","Breeding adult"],
+ nest:"Covered with down, sooty black with a white belly; chicks can swim and ride on a parent’s back within hours.",
+ juv:"Young birds in their first winter look like winter adults but have a more pronounced pale, scaly pattern on the back.",
+ adult:"From about September to March, adults are plain gray on the back and head with a white throat and a gray bill. In breeding plumage they have a black head, a striped black-and-white collar, and a checkered back.",
+ mix:"Winter adults and first-winter young, which resemble other loons; look for the thick bill, the dark-and-light wedges at the base of the neck, and the pale collar."},
+sapsucker:{caps:["Nestling","Juvenile","Adult"],
+ nest:"Naked and helpless, in a tree cavity.",
+ juv:"Washed in brown, with a darker back and the vertical white wing patch.",
+ adult:"Red head, throat, and breast, a white spot between the eye and bill, a black-and-white mottled back, black wings with a large vertical white patch, and a yellowish belly. Males and females look alike.",
+ mix:"Brown-washed juveniles, which lack the bright red head and breast; the white wing patch still helps."}
+};
+const LIFE_PANEL = new Set(["rufous","eagle","varied","wren","crane","murrelet","heron","jay","raven","chickadee","scoter","harlequin","siskin","dipper","kingfisher","hermit","junco","kinglet","merganser","robin","sparrow","oyc","loon","sapsucker"]);
+function lifeHTML(b){
+  const g=LIFE[b.id]; if(!g) return "";
+  const caps=g.caps||[];
+  return '<div class="sec ls"><h4>'+icon("feather")+'Life stages</h4>'+
+   (LIFE_PANEL.has(b.id)?'<div class="lspanel"><img class="lsp" src="growth/'+b.id+'.webp" alt="'+esc(b.n)+' life stages, left to right: '+esc(caps.join(", "))+'" loading="lazy" decoding="async" onerror="this.parentNode.remove()"><p class="lscap" style="grid-template-columns:repeat('+caps.length+',1fr)">'+caps.map(c=>'<span>'+esc(c)+'</span>').join("")+'</p></div>':'')+
+   '<p><b>Downy chick or nestling:</b> '+esc(g.nest)+'</p>'+
+   '<p><b>Fledgling or juvenile:</b> '+esc(g.juv)+'</p>'+
+   (g.imm?'<p><b>Immature or in-between plumage:</b> '+esc(g.imm)+'</p>':'')+
+   '<p><b>Adult:</b> '+esc(g.adult)+'</p>'+
+   '<p class="lsmix"><b>Easiest to mix up:</b> '+esc(g.mix)+'</p>'+
+   '<p class="note">Watch nests and chicks from a distance, and never handle them.</p></div>';
+}
+function lifePromptCues(){
+  return BIRDS.filter(b=>LIFE[b.id]).map(b=>{const g=LIFE[b.id];return b.id+": young: "+g.nest+" "+g.juv+(g.imm?" Immature: "+g.imm:"")+" Adult: "+g.adult;}).join("\n");
+}
 function openBird(id){
   const b = BIRDS.find(x=>x.id===id); if(!b) return;
   const logs = getLog().filter(e=>e.bird===id);
@@ -1118,6 +1266,7 @@ function openBird(id){
    '<div class="sec"><h4>'+icon("eye")+'Field ID</h4><p>'+esc(b.fid)+'</p></div>'+
    '<div class="sec"><h4>'+icon("habitat")+'Habitat</h4><p>'+esc(b.hab)+'</p></div>'+
    '<div class="sec callsec" data-callsec="'+b.id+'" title="Tap to hear this bird’s call"><h4>'+icon("call")+'Voice &amp; Call</h4>'+(b.cue?'<p class="cue">“'+esc(b.cue)+'”<small>'+esc(b.cueNote||"")+'</small></p>':'')+'<p>'+esc(b.call)+'</p><div class="callrow">'+callBtnHTML(b.id,"Hear Call Example","big")+'</div>'+callCreditHTML(b.id)+'</div>'+
+   lifeHTML(b)+
    '<div class="sec"><h4>'+icon("feather")+'Field tip</h4><p>'+esc(b.tip)+'</p></div>'+
    '<div class="sec"><h4>'+icon("pin")+'Best Ketchikan viewing spots</h4><div class="spots">'+(b.view||b.spots).map(x=>'<span>'+icon("pin")+esc(x)+'</span>').join("")+'</div>'+(b.view?'<p class="note" style="margin-top:5px">Also: '+b.spots.map(esc).join(" · ")+'</p>':'')+'</div>'+
    (logs.length?'<div class="sec"><h4>'+icon("journal")+'Your sightings ('+logs.length+')</h4>'+logs.map(e=>'<p>• '+fmtDate(e.date)+' · '+esc(e.place)+(e.count?' · '+e.count+' seen':'')+'</p>').join("")+'</div>':'')+
@@ -1913,6 +2062,7 @@ function idPrompt(kind){
   if(ID.audio && !ID.audio.silent && kind!=="photo"){
     p += "On-device acoustic analysis: "+ID.audio.summary+"\nLocal acoustic call-cue matches (closest first): "+ID.matches.map(m=>m.id+" "+m.pct+"%").join(", ")+".\nCombine plumage in the frames, the spectrogram shape, these acoustic cues, and Ketchikan season/habitat.\n";
   } else if(kind!=="photo") p += "No usable sound was found; identify from the frames only.\n";
+  if(kind==="photo"||kind==="video") p += "The bird may be a downy chick or nestling, a fledgling or juvenile, an immature in in-between plumage, or an adult male or female, and some adults change plumage with the season. Consider age, sex, and seasonal plumage before deciding, and do not rule out a species just because the bird does not look like a mature adult. Life-stage cues (id: stages):\n"+lifePromptCues()+"\nWhen the stage matters, say which stage you think you see (for example downy chick, juvenile, immature, adult female, or winter adult) in that match's why.\n";
   p += "Choose ONLY from this list of 24 species (id: details):\n"+speciesCatalog()+"\nIf the bird is clearly none of these, still give the closest, set status \"not_in_list\" and name it in note.\n";
   p += 'Reply with JSON only: {"status":"ok"|"not_in_list"|"unclear","matches":[{"id":"...","pct":0-100,"why":"short visual/acoustic reasons"}],"acoustic_notes":"how the call/spectrogram supports or conflicts (empty if no sound)","lookalikes":"short lookalike notes","note":"short overall note"} with 1 to 3 matches, best first.';
   return p;
