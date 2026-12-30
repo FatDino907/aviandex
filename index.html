@@ -382,6 +382,41 @@ svg.sbadge,svg.logo,header svg,.tab svg{overflow:visible}
 .ppv-photo{display:block;width:100%;max-height:46vh;object-fit:contain!important;background:linear-gradient(160deg,var(--paper2),#e3d2ab);border:1px solid var(--ink2)}
 .keyopt{text-align:center;margin:10px 0 6px}.keyopt>summary{display:inline-block;list-style:none;cursor:pointer;color:var(--ink2);font-size:14px;text-decoration:underline;padding:12px 14px}.keyopt>summary::-webkit-details-marker{display:none}.keyopt .jpage{text-align:left;margin-top:6px}
 #idSaved{margin-bottom:10px}
+
+/* ===== v0.12: uncovered tile photos, active filter bar, map photo buttons, merged AvianDex tab ===== */
+.tile .tilemeta{display:flex;align-items:center;justify-content:space-between;gap:4px;padding:1px 2px 0;min-height:18px}
+.tile .ribbon{position:static;transform:none;display:inline-block;box-shadow:0 0 0 1px var(--ink);letter-spacing:.05em;padding:0 5px;line-height:1.45}
+.tile .stamp{position:static;transform:none;width:19px;height:19px;flex:0 0 auto;border-width:1.3px}
+.tile .stamp svg{width:12px;height:12px}
+.afbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:2px 0 8px;padding:6px 10px;border:1.3px solid var(--rust);border-radius:3px;background:var(--panel);color:var(--ink);font:14px var(--fbody)}
+.afbar[hidden]{display:none!important}
+.afbar b{color:var(--rust);font-weight:700}
+.mapfab{position:absolute;left:0;right:0;bottom:44px;display:flex;justify-content:center;align-items:center;gap:22px;z-index:600;pointer-events:none}
+.mapfab>button{pointer-events:auto;display:grid;place-items:center;padding:0;cursor:pointer}
+.mapfab>button[hidden]{display:none!important}
+.mapfab .camb{width:70px;height:70px;border-radius:50%;background:var(--rust);color:#fbf1dc;border:2px solid var(--ink);box-shadow:inset 0 0 0 4px var(--rust),inset 0 0 0 5.5px rgba(251,241,220,.7),2px 4px 0 rgba(30,20,10,.35)}
+.mapfab .upb{width:56px;height:56px;border-radius:50%;background:var(--panel);color:var(--ink);border:2px solid var(--ink);box-shadow:inset 0 0 0 3.5px var(--panel),inset 0 0 0 4.5px rgba(54,38,26,.35),2px 4px 0 rgba(30,20,10,.3)}
+.mapfab .camb svg{width:38px;height:38px}.mapfab .upb svg{width:30px;height:30px}
+.mapfab button:focus-visible{outline:3px solid var(--ochre, #c9a24a);outline-offset:2px}
+.placing .mapfab{display:none}
+.mqbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:4px 0 10px;padding:7px 10px;border:1.5px solid var(--ink);border-radius:4px;background:var(--noise),var(--panel);color:var(--ink);box-shadow:inset 0 0 0 3px var(--panel),inset 0 0 0 4px rgba(54,38,26,.25)}
+.mqbar[hidden]{display:none!important}
+.mqbar b{font:18px var(--fhead)}
+.mqbar .mqbtns{display:flex;gap:6px}
+.mqnote{margin:6px 0;padding:8px 10px;border:1px dashed var(--ink2);border-radius:3px;font-size:14px}
+.idarea{margin:0 0 10px}
+.idarea .jpage{margin-bottom:8px;padding:10px 12px}
+.idarea #idPhotoPane h3,.idarea #idVideoPane h3,.idarea #idSoundPane h3{font-size:18px;margin:0 0 6px}
+.idarea .idmodes{margin:0 0 8px;gap:5px}
+.idarea .idmodes button{padding:5px 4px;font-size:13.5px;flex-direction:row;justify-content:center;gap:4px}
+.idarea .idmodes button svg{width:15px;height:15px}
+.idarea .slots{margin:4px 0 6px}
+.idarea.nophoto .slots{display:none}
+.idarea.nophoto #idPhotoPane > p.note{display:none}
+.idarea.nophoto #idPhotoGo, .idarea.nophoto #idClearWrap{display:none}
+.idarea.nophoto #idKeyNote{display:none}
+.idarea.nophoto #idPhotoPane .brow{margin:4px 0 0}
+.idarea.nophoto #idPhotoPane .brow button{padding:7px 8px;font-size:14px}
 </style>
 </head>
 <body>
@@ -442,14 +477,57 @@ svg.sbadge,svg.logo,header svg,.tab svg{overflow:visible}
 </header>
 <main>
 <section class="view" id="v-guide" aria-label="AvianDex">
-  <div class="seg" id="dexSeg" role="group" aria-label="Dex view"><button class="on" data-sub="guide" aria-pressed="true"><svg><use href="#i-binos"/></svg>Field Guide</button><button data-sub="cal" aria-pressed="false"><svg><use href="#i-migration"/></svg>Migration Calendar</button></div>
+  <div class="seg" id="dexSeg" role="group" aria-label="Dex view"><button class="on" data-sub="guide" aria-pressed="true"><svg><use href="#i-binos"/></svg>Birds</button><button data-sub="cal" aria-pressed="false"><svg><use href="#i-migration"/></svg>Migration Calendar</button></div>
   <div id="dexGuide">
-  <div class="plate"><img src="img/birdbanner.webp" alt="Watercolor of a misty Southeast Alaska shoreline with an eagle, hummingbird, thrush and heron"><div class="cap"><b>Ketchikan Bird Guide</b><span>130 Ketchikan-area birds · residents &amp; migrants through the year</span></div></div>
+  <div class="idarea nophoto" id="idArea">
+    <div class="mqbar" id="mqBarId" hidden></div>
+    <div class="jpage" id="idSaved" role="status" tabindex="-1" hidden style="text-align:center"></div>
+    <div class="idmodes" id="idmodes" role="group" aria-label="Identify mode">
+      <button class="on" data-m="photo" aria-pressed="true"><svg><use href="#i-camera"/></svg>Photos</button>
+      <button data-m="video" aria-pressed="false"><svg><use href="#i-video"/></svg>Video + call</button>
+      <button data-m="sound" aria-pressed="false"><svg><use href="#i-mic"/></svg>Bird call</button>
+    </div>
+    <div class="jpage" id="idPhotoPane">
+      <h3><svg style="width:17px;height:17px;vertical-align:-3px"><use href="#i-camera"/></svg> Identify by Photo</h3>
+      <p class="note">Add 1–3 photos: the whole bird, its plumage or wings, and where it was.</p>
+      <div class="slots" id="slots"></div>
+      <div class="brow"><button class="btn alt" id="photoCam">📷 Take a photo</button><button class="btn alt" id="photoLib">🖼 Choose photos</button></div>
+      <input type="file" id="photoPick" accept="image/*" multiple hidden>
+      <input type="file" id="photoCamIn" accept="image/*" capture="environment" hidden>
+      <div class="metapill" id="photoMeta" hidden aria-live="polite"></div>
+      <div class="brow"><button class="btn" id="idPhotoGo">Identify photos with Claude</button></div>
+    </div>
+    <div class="jpage" id="idVideoPane" hidden>
+      <h3>Video ID · looks + bird call</h3>
+      <p class="note">Upload a phone video. AvianDex pulls clear still frames and the sound track on your phone, draws a spectrogram of the call, and lets Claude combine plumage, call and season.</p>
+      <div class="brow"><button class="btn alt" id="videoBtn">🎬 Upload or record a video</button></div>
+      <input type="file" id="videoPick" accept="video/*" hidden>
+      <div class="metapill" id="videoMeta" hidden aria-live="polite"></div>
+      <div class="frames" id="frames" hidden></div>
+      <div id="videoAudio" hidden></div>
+      <div class="brow"><button class="btn" id="idVideoGo" disabled>Identify video with Claude</button></div>
+    </div>
+    <div class="jpage" id="idSoundPane" hidden>
+      <h3>Bird-call Sound ID</h3>
+      <p class="note">Record a quick call or upload an audio clip or voice memo. The offline Acoustic Call Helper matches pitch, length and rhythm against the 24 birds it has call profiles for, even without a key.</p>
+      <div class="brow"><button class="btn alt" id="recBtn">● Record a call</button><button class="btn alt" id="audioBtn">🎵 Upload audio clip</button></div>
+      <input type="file" id="audioPick" accept="audio/*,video/*" hidden>
+      <div id="myRecWrap" hidden></div>
+      <div id="soundAudio" hidden></div>
+      <div class="brow"><button class="btn" id="idSoundGo" disabled>Identify call with Claude</button></div>
+    </div>
+    <p class="status" id="idStatus" role="status"></p>
+    <p class="note" id="idKeyNote" style="text-align:center"></p>
+    <div class="brow" id="idClearWrap" style="justify-content:center"><button class="btn alt sm" id="idClear">Clear Identify</button></div>
+    <div id="idResult"></div>
+  </div>
   <input class="search" id="q" type="search" placeholder="Search birds, habitat…" aria-label="Search birds">
   <div class="modes" id="modes" role="group" aria-label="Filter by"><span class="ml">Filter by</span><button class="mode on" data-mode="season" aria-pressed="true">Season</button><button class="mode" data-mode="habitat" aria-pressed="false">Habitat</button><button class="mode" data-mode="now" aria-pressed="false">Right now</button></div>
   <div class="chips" id="filters" role="group" aria-label="Season, habitat & right now filter"></div>
-  <div class="fam"><h2>Field Guide</h2><span id="guideCount"></span></div>
+  <div class="afbar" id="activeFilterBar" hidden></div>
+  <div class="fam"><h2>Birds</h2><span id="guideCount"></span></div>
   <div class="grid" id="grid"></div>
+  <div class="plate" style="margin-top:14px"><img src="img/birdbanner.webp" alt="Watercolor of a misty Southeast Alaska shoreline with an eagle, hummingbird, thrush and heron"><div class="cap"><b>Ketchikan Bird Guide</b><span>130 Ketchikan-area birds · residents &amp; migrants through the year</span></div></div>
   <p class="foot">Bars under each bird show its 12-month Ketchikan timeline (January → December). A ✓ stamp means you have logged it.</p>
   </div>
 <div id="dexCal" aria-label="Migration calendar" hidden>
@@ -463,59 +541,15 @@ svg.sbadge,svg.logo,header svg,.tab svg{overflow:visible}
 </div>
 </section>
 
-
-
-<section class="view" id="v-identify" aria-label="Identify" hidden>
-  <div class="fam"><h2>Identify a Bird</h2><span>photo · video · call</span></div>
-  <div class="jpage" id="idSaved" role="status" tabindex="-1" hidden style="text-align:center"></div>
-  <div class="idmodes" id="idmodes" role="group" aria-label="Identify mode">
-    <button class="on" data-m="photo" aria-pressed="true"><svg><use href="#i-camera"/></svg>Photos</button>
-    <button data-m="video" aria-pressed="false"><svg><use href="#i-video"/></svg>Video + call</button>
-    <button data-m="sound" aria-pressed="false"><svg><use href="#i-mic"/></svg>Bird call only</button>
-  </div>
-  <div class="jpage" id="idPhotoPane">
-    <h3 style="margin-top:0">Photo ID</h3>
-    <p class="note">Add 1–3 photos: the whole bird, its plumage or wings, and where it was.</p>
-    <div class="slots" id="slots"></div>
-    <div class="brow"><button class="btn alt" id="photoCam">📷 Take a photo</button><button class="btn alt" id="photoLib">🖼 Choose photos</button></div>
-    <input type="file" id="photoPick" accept="image/*" multiple hidden>
-    <input type="file" id="photoCamIn" accept="image/*" capture="environment" hidden>
-    <div class="metapill" id="photoMeta" hidden aria-live="polite"></div>
-    <div class="brow"><button class="btn" id="idPhotoGo">Identify photos with Claude</button></div>
-  </div>
-  <div class="jpage" id="idVideoPane" hidden>
-    <h3 style="margin-top:0">Video ID · looks + bird call</h3>
-    <p class="note">Upload a phone video. AvianDex pulls clear still frames and the sound track on your phone, draws a spectrogram of the call, and lets Claude combine plumage, call and season.</p>
-    <div class="brow"><button class="btn alt" id="videoBtn">🎬 Upload or record a video</button></div>
-    <input type="file" id="videoPick" accept="video/*" hidden>
-    <div class="metapill" id="videoMeta" hidden aria-live="polite"></div>
-    <div class="frames" id="frames" hidden></div>
-    <div id="videoAudio" hidden></div>
-    <div class="brow"><button class="btn" id="idVideoGo" disabled>Identify video with Claude</button></div>
-  </div>
-  <div class="jpage" id="idSoundPane" hidden>
-    <h3 style="margin-top:0">Bird-call Sound ID</h3>
-    <p class="note">Record a quick call or upload an audio clip or voice memo. The offline Acoustic Call Helper matches pitch, length and rhythm against the 24 birds it has call profiles for, even without a key.</p>
-    <div class="brow"><button class="btn alt" id="recBtn">● Record a call</button><button class="btn alt" id="audioBtn">🎵 Upload audio clip</button></div>
-    <input type="file" id="audioPick" accept="audio/*,video/*" hidden>
-    <div id="myRecWrap" hidden></div>
-    <div id="soundAudio" hidden></div>
-    <div class="brow"><button class="btn" id="idSoundGo" disabled>Identify call with Claude</button></div>
-  </div>
-  <p class="status" id="idStatus" role="status"></p>
-  <p class="note" id="idKeyNote" style="text-align:center"></p>
-  <div class="brow" style="justify-content:center"><button class="btn alt sm" id="idClear">Clear Identify</button></div>
-  <div id="idResult"></div>
-</section>
-
 <section class="view" id="v-map" aria-label="Sightings map and log" hidden>
   <div class="fam"><h2>Ketchikan Sightings Map</h2><span id="mapCount"></span></div>
-  <div id="mapWrap"><div id="sightmap" aria-label="Map of your bird sightings around Ketchikan"></div><button type="button" class="locchip" id="locMe" aria-label="Locate me on the map">Locate me</button></div>
+  <div id="mapWrap"><div id="sightmap" aria-label="Map of your bird sightings around Ketchikan"></div><button type="button" class="locchip" id="locMe" aria-label="Locate me on the map">Locate me</button><div class="mapfab" id="mapFab"><button type="button" class="upb" id="mapUp" aria-label="Upload photos from your gallery" title="Upload photos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="14" rx="1.5"/><path d="M4.5 15.5l4.5-4.5 3.5 3.2 2.3-2.1 4.7 4.2"/><circle cx="15.8" cy="8.6" r="1.4"/><path d="M12 22v-4.2M10.2 19.4L12 17.6l1.8 1.8"/></svg></button><button type="button" class="camb" id="mapCam" aria-label="Take a photo of a bird" title="Take a photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8h3.2l1.6-2.5h7.4L17.3 8h3.2v11H3.5z"/><circle cx="12" cy="13.2" r="3.4"/><circle cx="18.2" cy="10.2" r=".6"/></svg></button></div><input type="file" id="mapCamFile" accept="image/*" capture="environment" hidden><input type="file" id="mapUpFile" accept="image/*" multiple hidden></div>
   <div class="mapbar"><select class="f" id="mapBird" aria-label="Filter pins by species"></select><select class="f" id="mapSeason" aria-label="Filter pins by season"><option value="all">All seasons</option><option value="spring">Spring</option><option value="summer">Summer</option><option value="fall">Fall</option><option value="winter">Winter</option></select><input class="search" id="mapQ" type="search" placeholder="Search sightings…" aria-label="Search sightings" style="margin:0"></div>
   <p class="note">Tap a pin to see the sighting. Older journal entries without GPS appear at their named Ketchikan spot.</p>
   <div class="jpage">
     <h2>Sighting Log</h2>
     <div class="stats" id="stats"></div>
+    <div class="mqbar" id="mqBarMap" hidden></div>
     <form id="logForm">
       <h3>Log a sighting</h3>
       <label class="f" for="ppickSearch">Bird</label><select class="f" id="f-bird" hidden aria-hidden="true" tabindex="-1"></select><div class="ppick" id="birdPick"><button type="button" class="ppick-cur" id="ppickCur" aria-expanded="false" aria-controls="ppickPanel"></button><div class="ppick-panel" id="ppickPanel" hidden><input class="search" id="ppickSearch" type="search" placeholder="Search by name or older name…" aria-label="Search birds to log"><div class="ppick-list" id="ppickList" role="listbox" aria-label="Birds"></div></div></div>
@@ -558,8 +592,8 @@ svg.sbadge,svg.logo,header svg,.tab svg{overflow:visible}
 <div id="aboutBlock" aria-label="About">
   <div class="jpage">
     <h2>About <span data-app-name>AvianDex</span></h2>
-    <p><b data-app-name>AvianDex</b> is the name of Elizabeth’s Southeast Alaska Bird Watching &amp; Migration field guide. It is part of the <i>Home Sweet Strawberry Hills</i> companion app family with ShroomDex and the wild plant &amp; berry guide.</p>
-    <div class="sec"><h4><svg><use href="#i-journal"/></svg>In this version (v0.11)</h4><ul><li><b>New in v0.11:</b> 106 more regular Ketchikan birds, each with a real photo, field marks, seasonal timeline and life-stage notes, so the guide now has 130 birds. Older names such as Mew Gull, Northwestern Crow and Thayer’s Gull still find the bird. When you log a sighting, you pick the bird from a photo list you can search.</li><li><b>Latest fixes:</b> a photo added to the sighting form fills in its own date and location. After you save a bird you identified, Identify clears and is ready for the next one. The API key is a small “Auto-identify key” option at the bottom of Settings. Map is the first tab and opens first, and the bird tab now reads AvianDex. The app’s official name is AvianDex.</li><li><b>New in v0.10:</b> the small round bird icons on bird pages, Dex cards, Identify matches and results, recording compare, and map pins and lists are now realistic painted portraits of each bird, in place of the old cartoon drawings.</li><li><b>New in v0.9:</b> each bird’s page has a Life stages section with notes on the nestling or downy chick, the fledgling or juvenile, immature plumage where it occurs, and adult male, female, and seasonal plumage, plus the stage easiest to mix up and a side-by-side picture of the stages. Photo and video Identify now consider age, sex, and season, and say which stage it sees when that matters.</li><li><b>New in v0.8:</b> replay your recording or uploaded clip in Sound ID and compare it with any bird’s real call before deciding. Recordings stay on your device and are not saved with sightings.</li><li><b>New in v0.7:</b> the Sightings Map now matches ShroomDex — Esri satellite imagery, a red “you are here” dot, a Locate me button, and round photo pins that scale with zoom and group nearby sightings. Tap a pin to see the sighting and hear the bird’s call.</li><li>Dex · Identify · Map · Settings navigation, matching the ShroomDex family</li><li><b>New in v0.6:</b> tap ▶ Hear Call to play a real recorded call example for every bird — on Voice / Call matches in Identify, in Claude results, and on each Dex card and bird page</li><li>24 Ketchikan birds with photos, painted species badges, field ID, habitat, calls, voice cues and best local viewing spots</li><li>Season, habitat and “Right now” filters, plus the month-by-month Ketchikan migration calendar</li><li>Identify: photo ID (1–3 photos), video ID that combines still frames with the bird-call sound and spectrogram, and sound-only call ID with an offline Acoustic Call Helper</li><li>Ketchikan GPS Sightings Map &amp; Log with your life-list checklist, saved offline</li><li>No-crop framing so every photo and illustration sits fully inside its frame</li><li>v0.5: uploaded photos and videos are read like ShroomDex — the capture date, season and GPS come from the file itself (EXIF / video metadata), shown on Identify, used in the Claude prompt, and auto-pinned on the Sightings Map. Your phone’s current location is never substituted.</li></ul></div>
+    <p><b data-app-name>AvianDex</b> is the name of Elizabeth’s Southeast Alaska Bird Watching &amp; Migration field guide. It is part of the <i>Home Sweet Strawberry Hills</i> companion app family with ShroomDex and FloraDex.</p>
+    <div class="sec"><h4><svg><use href="#i-journal"/></svg>In this version (v0.12)</h4><ul><li><b>New in v0.12:</b> the AvianDex and Identify tabs are merged into one AvianDex tab (Map · AvianDex · Settings), with compact Identify by Photo at the top and the 130-bird list right below. The Sightings Map now has camera and upload buttons matching ShroomDex and FloraDex (take one photo or upload several handled one at a time, reading each photo’s own date and GPS, and returning to the map when finished). Status labels and logged checkmarks sit below each bird photo so no picture is covered. Active filters are always shown clearly with a one-tap reset back to all 130 birds.</li><li><b>New in v0.11:</b> 106 more regular Ketchikan birds, each with a real photo, field marks, seasonal timeline and life-stage notes, so the guide now has 130 birds. Older names such as Mew Gull, Northwestern Crow and Thayer’s Gull still find the bird. When you log a sighting, you pick the bird from a photo list you can search.</li><li><b>Latest fixes:</b> a photo added to the sighting form fills in its own date and location. After you save a bird you identified, Identify clears and is ready for the next one. The API key is a small “Auto-identify key” option at the bottom of Settings. Map is the first tab and opens first, and the bird tab now reads AvianDex. The app’s official name is AvianDex.</li><li><b>New in v0.10:</b> the small round bird icons on bird pages, Dex cards, Identify matches and results, recording compare, and map pins and lists are now realistic painted portraits of each bird, in place of the old cartoon drawings.</li><li><b>New in v0.9:</b> each bird’s page has a Life stages section with notes on the nestling or downy chick, the fledgling or juvenile, immature plumage where it occurs, and adult male, female, and seasonal plumage, plus the stage easiest to mix up and a side-by-side picture of the stages. Photo and video Identify now consider age, sex, and season, and say which stage it sees when that matters.</li><li><b>New in v0.8:</b> replay your recording or uploaded clip in Sound ID and compare it with any bird’s real call before deciding. Recordings stay on your device and are not saved with sightings.</li><li><b>New in v0.7:</b> the Sightings Map now matches ShroomDex — Esri satellite imagery, a red “you are here” dot, a Locate me button, and round photo pins that scale with zoom and group nearby sightings. Tap a pin to see the sighting and hear the bird’s call.</li><li>Dex · Identify · Map · Settings navigation, matching the ShroomDex family</li><li><b>New in v0.6:</b> tap ▶ Hear Call to play a real recorded call example for every bird — on Voice / Call matches in Identify, in Claude results, and on each Dex card and bird page</li><li>24 Ketchikan birds with photos, painted species badges, field ID, habitat, calls, voice cues and best local viewing spots</li><li>Season, habitat and “Right now” filters, plus the month-by-month Ketchikan migration calendar</li><li>Identify: photo ID (1–3 photos), video ID that combines still frames with the bird-call sound and spectrogram, and sound-only call ID with an offline Acoustic Call Helper</li><li>Ketchikan GPS Sightings Map &amp; Log with your life-list checklist, saved offline</li><li>No-crop framing so every photo and illustration sits fully inside its frame</li><li>v0.5: uploaded photos and videos are read like ShroomDex — the capture date, season and GPS come from the file itself (EXIF / video metadata), shown on Identify, used in the Claude prompt, and auto-pinned on the Sightings Map. Your phone’s current location is never substituted.</li></ul></div>
     <div class="sec"><h4><svg><use href="#i-wing"/></svg>Coming later</h4><ul><li>Migration alerts before spring and fall peaks</li><li>Links from the book’s seasonal Field Notes pages via QR codes</li></ul></div>
     <div class="sec warn"><h4><svg><use href="#i-safety"/></svg>Respect wildlife</h4><p>Watch from a distance, keep dogs leashed near nesting birds and tide flats, and never disturb nests.</p></div>
     <p class="note">Timelines are typical patterns for the Ketchikan area and shift a little from year to year.</p>
@@ -582,7 +616,6 @@ svg.sbadge,svg.logo,header svg,.tab svg{overflow:visible}
 <nav class="tabs" aria-label="Main">
   <button class="tab" data-view="map" aria-pressed="true"><svg><use href="#i-map"/></svg><span>Map</span></button>
   <button class="tab" data-view="guide" aria-pressed="false"><svg><use href="#i-binos"/></svg><span>AvianDex</span></button>
-  <button class="tab" data-view="identify" aria-pressed="false"><svg><use href="#i-camera"/></svg><span>Identify</span></button>
   <button class="tab" data-view="settings" aria-pressed="false"><svg><use href="#i-gear"/></svg><span>Settings</span></button>
 </nav>
 </div>
@@ -590,7 +623,7 @@ svg.sbadge,svg.logo,header svg,.tab svg{overflow:visible}
 <div class="toast" id="toast" hidden></div>
 <script>
 /* ===== APP NAME: AvianDex (official name, Dec 29, 2026). storageKey stays "birddex" so saved sightings and keys carry over. ===== */
-const APP_CONFIG = { name: "AvianDex", workingTitle: false, subtitle: "Southeast Alaska Birds & Migration · Ketchikan", version: "0.11", storageKey: "birddex" };
+const APP_CONFIG = { name: "AvianDex", workingTitle: false, subtitle: "Southeast Alaska Birds & Migration · Ketchikan", version: "0.12", storageKey: "birddex" };
 const CREDITS = {"rufous": "VJAnderson, CC BY-SA 4.0, via Wikimedia Commons", "eagle": "Andy Morffew from Itchen Abbas, Hampshire, UK, CC BY 2.0, via Wikimedia Commons", "varied": "Rhododendrites, CC BY-SA 4.0, via Wikimedia Commons", "wren": "Eleanor Briccetti, CC BY-SA 2.0, via Wikimedia Commons", "crane": "JeffreyGammon, CC BY 4.0, via Wikimedia Commons", "murrelet": "Oregon State University, CC BY-SA 2.0, via Wikimedia Commons", "heron": "DallasPenner, CC BY-SA 4.0, via Wikimedia Commons", "jay": "Noel Reynolds, CC BY 2.0, via Wikimedia Commons", "raven": "Frank Schulenburg, CC BY-SA 4.0, via Wikimedia Commons", "chickadee": "VJAnderson, CC BY-SA 4.0, via Wikimedia Commons", "scoter": "Chuck Homler, Focus On Wildlife, CC BY-SA 4.0, via Wikimedia Commons", "harlequin": "Chuck Homler d/b/a Focus On Wildlife, CC BY-SA 4.0, via Wikimedia Commons", "siskin": "Cephas, CC BY-SA 3.0, via Wikimedia Commons", "dipper": "Polinova, CC BY-SA 4.0, via Wikimedia Commons", "kingfisher": "JeffreyGammon, CC BY-SA 4.0, via Wikimedia Commons", "hermit": "Rhododendrites, CC BY-SA 4.0, via Wikimedia Commons", "junco": "Cephas, CC BY-SA 3.0, via Wikimedia Commons", "kinglet": "Chuck Homler, Focus On Wildlife, CC BY-SA 4.0, via Wikimedia Commons", "fiddle": "The Cosmonaut, CC BY-SA 2.5 ca, via Wikimedia Commons", "salmonberry": "CC0, via Wikimedia Commons", "blueberry": "Walter Siegmund, CC BY-SA 3.0, via Wikimedia Commons", "huckle": "Walter Siegmund, CC BY 2.5, via Wikimedia Commons", "bogcran": "Christian Fischer, CC BY-SA 3.0, via Wikimedia Commons", "hbcran": "Dave Powell, USDA Forest Service, Public domain, via Wikimedia Commons", "nagoon": "Ztaffanb, Public domain, via Wikimedia Commons", "rose": "Walter Siegmund, CC BY 2.5, via Wikimedia Commons", "devilsclub": "Walter Siegmund, CC BY-SA 3.0, via Wikimedia Commons", "fireweed": "kallerna, CC BY-SA 3.0, via Wikimedia Commons", "hemlock": "The original uploader was Menchi at English Wikipedia., CC BY-SA 3.0, via Wikimedia Commons", "seabean": "jkirkhart35, CC BY 2.0, via Wikimedia Commons", "nettle": "Frank Vincentz, CC BY-SA 3.0, via Wikimedia Commons", "labtea": "Ryan Hodnett, CC BY-SA 4.0, via Wikimedia Commons", "skunk": "Martin Bravenboer, Public domain, via Wikimedia Commons", "hellebore": "User:SB_Johnny, CC BY-SA 3.0, via Wikimedia Commons", "baneberry": "Walter Siegmund, CC BY-SA 3.0, via Wikimedia Commons", "merganser": "Bengt Nyman from Vaxholm, Sweden, CC BY 2.0, via Wikimedia Commons", "robin": "Rhododendrites, CC BY-SA 4.0, via Wikimedia Commons", "sparrow": "Rhododendrites, CC BY-SA 4.0, via Wikimedia Commons", "oyc": "Charles J. Sharp, CC BY-SA 4.0, via Wikimedia Commons", "loon": "John Picken from Chicago, USA, CC BY 2.0, via Wikimedia Commons", "sapsucker": "Kevin Cole from Pacific Coast, USA, CC BY 2.0, via Wikimedia Commons"};
 
 Object.assign(CREDITS, {"whitefront":"USFWSAlaska, Public domain, via Wikimedia Commons","snowgoose":"DickDaniels, CC BY-SA 3.0, via Wikimedia Commons","brant":"lwolfartist, CC BY 2.0, via Wikimedia Commons","cackling":"ALAN SCHMIERER, CC0, via Wikimedia Commons","canada":"Paul Danese, CC BY-SA 4.0, via Wikimedia Commons","trumpeter":"Seney Natural History Association, CC BY-SA 2.0, via Wikimedia Commons","gadwall":"Unknown author, Public domain, via Wikimedia Commons","wigeon":"Alan D. Wilson, www.naturespicsonline.com, CC BY-SA 2.5, via Wikimedia Commons","mallard":"Linda Bailey, CC BY-SA 2.0, via Wikimedia Commons","bwteal":"Mike & Chris, CC BY-SA 2.0, via Wikimedia Commons","shoveler":"Lip Kee from Singapore, Republic of Singapore, CC BY-SA 2.0, via Wikimedia Commons","pintail":"No machine-readable author provided. Zeimusu assumed ., CC BY-SA 3.0, via Wikimedia Commons","gwteal":"Tony Hisgett from Birmingham, UK, CC BY 2.0, via Wikimedia Commons","ringneck":"Unknown author, Public domain, via Wikimedia Commons","greaterscaup":"USFWSAlaska, Public domain, via Wikimedia Commons","lesserscaup":"Chuck Homler d/b/a Focus On Wildlife, CC BY-SA 4.0, via Wikimedia Commons","wwscoter":"Len Blumin from Mill Valley, California, United States, CC BY 2.0, via Wikimedia Commons","blackscoter":"Don Faulkner, CC BY-SA 2.0, via Wikimedia Commons","longtailed":"ALAN SCHMIERER, CC0, via Wikimedia Commons","bufflehead":"Chuck Homler, Focus On Wildlife, CC BY-SA 4.0, via Wikimedia Commons","commongoldeneye":"Dick Daniels, CC BY-SA 3.0, via Wikimedia Commons","barrowsgoldeneye":"djpmapleferryman, CC BY 2.0, via Wikimedia Commons","hoodedmerg":"Brocken Inaglory, CC BY-SA 4.0, via Wikimedia Commons","rbmerganser":"dw_ross, CC BY 2.0, via Wikimedia Commons","willowptarmigan":"USFWSAlaska, Public domain, via Wikimedia Commons","rockptarmigan":"Alpsdake, CC BY-SA 3.0, via Wikimedia Commons","sootygrouse":"Walter Siegmund, CC BY-SA 3.0, via Wikimedia Commons","redthroatedloon":"Pascal Aleixandre, CC BY-SA 3.0, via Wikimedia Commons","pacificloon":"Tim Bowman, USFWS Originally uploaded by User Kingturtle on en.wikipedia, Public domain, via Wikimedia Commons","hornedgrebe":"Dick Daniels, CC BY-SA 3.0, via Wikimedia Commons","redneckedgrebe":"USFWSAlaska, Public domain, via Wikimedia Commons","westerngrebe":"dominic sherony, CC BY-SA 2.0, via Wikimedia Commons","brandts":"Alan Vernon, CC BY 2.0, via Wikimedia Commons","doublecrested":"Tony Hisgett from Birmingham, UK, CC BY 2.0, via Wikimedia Commons","pelagic":"Photo by Michael L. Baird, CC BY 2.0, via Wikimedia Commons","osprey":"Russ, CC BY 2.0, via Wikimedia Commons","harrier":"nigel, CC BY 2.0, via Wikimedia Commons","sharpie":"Kozarluha, CC BY-SA 4.0, via Wikimedia Commons","redtail":"john581, CC BY 2.0, via Wikimedia Commons","merlin":"Raj Boora from Edmonton, Canada, CC BY 2.0, via Wikimedia Commons","blackbellied":"Dawn Beattie from Morro Bay, CA, USA, CC BY 2.0, via Wikimedia Commons","semiplover":"Ansgar Walk, CC BY-SA 2.5, via Wikimedia Commons","killdeer":"ShutterGlow.com, CC BY 2.5, via Wikimedia Commons","spotted":"No machine-readable author provided. Factumquintus assumed ., CC BY-SA 3.0, via Wikimedia Commons","tattler":"Polinova, CC BY-SA 4.0, via Wikimedia Commons","greatyellow":"nigel, CC BY 2.0, via Wikimedia Commons","lessyellow":"Rhododendrites, CC BY-SA 4.0, via Wikimedia Commons","whimbrel":"Soler97 at English Wikipedia, Public domain, via Wikimedia Commons","blackturnstone":"Tim Bowman, USFWS, Public domain, via Wikimedia Commons","surfbird":"marlin harms, CC BY 2.0, via Wikimedia Commons","sanderling":"Hansueli Krapf This file was uploaded with Commonist., CC BY-SA 3.0, via Wikimedia Commons","westernsand":"Alan D. Wilson, CC BY-SA 3.0, via Wikimedia Commons","leastsand":"Lip Kee Yap from Singapore, Republic of Singapore, CC BY-SA 2.0, via Wikimedia Commons","pectoral":"Dominic Sherony, CC BY-SA 2.0, via Wikimedia Commons","rocksand":"Credit USFWS, Public domain, via Wikimedia Commons","dunlin":"Charles Homler d/b/a FocusOnWildlife, CC BY-SA 4.0, via Wikimedia Commons","sbdowitcher":"Lip Kee, CC BY-SA 2.0, via Wikimedia Commons","lbdowitcher":"Mike Baird from Morro Bay, USA, CC BY 2.0, via Wikimedia Commons","snipe":"Gallinago-delicata-002.jpg: Mdf derivative work: Donkey shot, CC BY-SA 3.0, via Wikimedia Commons","phalarope":"Tim Bowman, Public domain, via Wikimedia Commons","kittiwake":"Kognos, CC BY-SA 4.0, via Wikimedia Commons","bonaparte":"DickDaniels, CC BY-SA 3.0, via Wikimedia Commons","shortbilledgull":"ALAN SCHMIERER, CC0, via Wikimedia Commons","ringbilled":"lwolfartist, CC BY 2.0, via Wikimedia Commons","rockpigeon":"william_stephens, CC BY 4.0, via Wikimedia Commons","bandtailed":"aroid from San Luis Obispo, CA, USA, CC BY 2.0, via Wikimedia Commons","barredowl":"Andy Reago & Chrissy McClarren, CC BY 2.0, via Wikimedia Commons","sawwhet":"Brendan Lally from Delta, Canada, CC BY 2.0, via Wikimedia Commons","vauxswift":"Dominic Sherony, CC BY-SA 2.0, via Wikimedia Commons","californiagull":"Dick Daniels, CC BY-SA 3.0, via Wikimedia Commons","herringgull":"Andrew C, CC BY 2.0, via Wikimedia Commons","icelandgull":"Kaaren Perry, CC BY 2.0, via Wikimedia Commons","glaucouswinged":"Priscilla Jordao, CC BY 3.0, via Wikimedia Commons","murre":"Boaworm, CC BY 3.0, via Wikimedia Commons","guillemot":"Alan Vernon, CC BY 2.0, via Wikimedia Commons","rhinoceros":"no rights reserved, CC0, via Wikimedia Commons","hairy":"Seney Natural History Association, CC BY-SA 2.0, via Wikimedia Commons","flicker":"docentjoyce from u.s.a., CC BY 2.0, via Wikimedia Commons","olivesided":"Andy Reago & Chrissy McClarren, CC BY 2.0, via Wikimedia Commons","westernfly":"Empidonax_difficilis1.jpg: goingslo on Flickr derivative work: Berichard, CC BY 2.0, via Wikimedia Commons","crow":"Linda Tanner, CC BY 2.0, via Wikimedia Commons","treeswallow":"Colin Durfee, CC BY 2.0, via Wikimedia Commons","violetgreen":"Noël Zia Lee, CC BY 2.0, via Wikimedia Commons","barnswallow":"Bernard DUPONT from FRANCE, CC BY-SA 2.0, via Wikimedia Commons","creeper":"Mike's Birds, CC BY-SA 2.0, via Wikimedia Commons","rubykinglet":"Wildreturn, CC BY 2.0, via Wikimedia Commons","swainsons":"Matt Reinbold from Bismarck, ND, USA, CC BY-SA 2.0, via Wikimedia Commons","starling":"Philip Heron, CC BY-SA 3.0, via Wikimedia Commons","pipit":"No machine-readable author provided. Jonathan Hornung assumed ., CC BY-SA 3.0, via Wikimedia Commons","bohemian":"Bengt Nyman from Vaxholm, Sweden, CC BY-SA 2.0, via Wikimedia Commons","cedarwax":"Earlbert, CC BY-SA 3.0, via Wikimedia Commons","orangecrown":"usfs_Eastern_Region, Public domain, via Wikimedia Commons","yellowwarbler":"William H. Majoros, CC BY-SA 3.0, via Wikimedia Commons","yellowrump":"Paul VanDerWerf from Brunswick, Maine, USA, CC BY 2.0, via Wikimedia Commons","townsend":"Linda Tanner from Los Osos, California, U.S.A., CC BY 2.0, via Wikimedia Commons","yellowthroat":"CheepShot, CC BY 2.0, via Wikimedia Commons","wilsonswarbler":"HarmonyonPlanetEarth, CC BY 2.0, via Wikimedia Commons","savannah":"Mdf, CC BY-SA 3.0, via Wikimedia Commons","foxsparrow":"Andy Reago & Chrissy McClarren, CC BY 2.0, via Wikimedia Commons","lincoln":"Rhododendrites, CC BY-SA 4.0, via Wikimedia Commons","whitecrown":"NPS Photo / Emily Mesner, Public domain, via Wikimedia Commons","goldencrown":"Thomas Quine, CC BY 2.0, via Wikimedia Commons","longspur":"Francesco Veronesi from Italy, CC BY-SA 2.0, via Wikimedia Commons","redwing":"Walter Siegmund, CC BY-SA 3.0, via Wikimedia Commons","grosbeak":"U.S. Fish and Wildlife Service - Midwest Region, Public domain, via Wikimedia Commons","crossbill":"Ftank Vassen, CC BY 2.0, via Wikimedia Commons"});
@@ -988,7 +1021,8 @@ function miniHTML(m){ return '<div class="mini" aria-hidden="true">'+m.map((v,i)
 
 let view = "map";
 function showView(v){
-  if(v!==view){ stopCall(); if(view==="identify") pauseMyRec(); }
+  if(v==="identify"){ v="guide"; showDexSub("guide"); }
+  if(v!==view){ stopCall(); pauseMyRec(); }
   view = v;
   $$(".tab").forEach(b=>b.setAttribute("aria-pressed", String(b.dataset.view===v)));
   $$(".view").forEach(s=>s.hidden = s.id!=="v-"+v);
@@ -1067,12 +1101,27 @@ function renderGuide(){
   const active = fmode==="habitat" ? hab : fmode==="now" ? "now" : filter;
   $("#filters").innerHTML = chips.map(f=>'<button class="chp'+(active===f.id?" on":"")+(f.id==="now"?" now":"")+'" data-f="'+f.id+'" aria-pressed="'+(active===f.id)+'">'+icon(f.ic)+esc(f.label)+'</button>').join("");
   $$("#filters .chp").forEach(b=>b.onclick=()=>{ if(fmode==="habitat") hab=b.dataset.f; else if(fmode==="season") filter=b.dataset.f; renderGuide(); });
+  const fl = FILTERS.find(f=>f.id===filter);
   const hl = HABITATS.find(f=>f.id===hab);
-  $("#guideCount").textContent = list.length+" of "+BIRDS.length+" birds" + (fmode==="now"?" · "+MONTHS[CUR]:"") + (fmode==="habitat" && hab!=="all"?" · "+hl.label:"");
+  const parts = [];
+  if(fmode==="now") parts.push("Here in "+MONTHS[CUR]);
+  else if(fmode==="season" && filter!=="all" && fl) parts.push(fl.label);
+  else if(fmode==="habitat" && hab!=="all" && hl) parts.push(hl.label);
+  if(query.trim()) parts.push("“"+query.trim()+"”");
+  $("#guideCount").textContent = list.length+" of "+BIRDS.length+" birds" + (parts.length ? " · "+parts.join(" · ") : "");
+  const af = $("#activeFilterBar");
+  if(af){
+    if(parts.length){
+      af.hidden = false;
+      af.innerHTML = '<span>Showing <b>'+list.length+' of '+BIRDS.length+'</b> · Filter: <b>'+esc(parts.join(" + "))+'</b></span><button type="button" class="btn alt sm" id="clearFilters">Show all '+BIRDS.length+'</button>';
+      $("#clearFilters").onclick=()=>{ fmode="season"; filter="all"; hab="all"; query=""; $("#q").value=""; renderGuide(); };
+    } else { af.hidden = true; af.innerHTML = ""; }
+  }
+  const onChp = $("#filters .chp.on");
+  if(onChp && active!=="all"){ try{ onChp.scrollIntoView({inline:"nearest", block:"nearest"}); }catch(e){} }
   $("#grid").innerHTML = list.length ? list.map(b=>{
-    const mig = b.t.includes("spring")||b.t.includes("fall");
     const rib = b.t.includes("resident") ? '<span class="ribbon">Resident</span>' : '<span class="ribbon mig">Migrant</span>';
-    return '<button class="tile" data-id="'+b.id+'" aria-label="'+esc(b.n)+'">'+rib+'<div class="phw"><img src="img/'+b.id+'.webp" alt="'+esc(b.n)+'" loading="lazy">'+(seen.has(b.id)?'<span class="stamp" title="In your sighting journal">'+icon("check")+'</span>':'')+'</div><div class="n">'+esc(b.n)+'</div><div class="sci">'+esc(b.s)+'</div>'+(BIRD_AUDIO_CREDITS[b.id]?'<span class="callbtn pill" role="button" tabindex="0" data-call="'+b.id+'" data-label="Call" aria-label="Hear '+esc(b.n)+' call"><span class="ci" aria-hidden="true">▶</span><span class="ct">Call</span><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="cprog" aria-hidden="true"><b></b></span></span>':'')+''+(b.cue?'<div class="tilecue">♪ '+esc(b.cue)+'</div>':'')+miniHTML(b.m)+birdBadge(b.id)+'</button>';
+    return '<button class="tile" data-id="'+b.id+'" aria-label="'+esc(b.n)+'"><div class="phw"><img src="img/'+b.id+'.webp" alt="'+esc(b.n)+'" loading="lazy"></div><div class="tilemeta">'+rib+(seen.has(b.id)?'<span class="stamp" title="In your sighting journal">'+icon("check")+'</span>':'')+'</div><div class="n">'+esc(b.n)+'</div><div class="sci">'+esc(b.s)+'</div>'+(BIRD_AUDIO_CREDITS[b.id]?'<span class="callbtn pill" role="button" tabindex="0" data-call="'+b.id+'" data-label="Call" aria-label="Hear '+esc(b.n)+' call"><span class="ci" aria-hidden="true">▶</span><span class="ct">Call</span><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="cprog" aria-hidden="true"><b></b></span></span>':'')+''+(b.cue?'<div class="tilecue">♪ '+esc(b.cue)+'</div>':'')+miniHTML(b.m)+birdBadge(b.id)+'</button>';
   }).join("") : '<p class="empty">No birds match that search.</p>';
   $$("#grid .tile").forEach(b=>b.onclick=()=>openBird(b.dataset.id));
   $("#lifecount").textContent = seen.size+" / "+BIRDS.length+" logged";
@@ -1261,7 +1310,7 @@ function renderCalendar(){
   $("#calNow").innerHTML = here.sort((a,b)=>b.m[calMonth]-a.m[calMonth]).map(b=>'<button class="chp" data-id="'+b.id+'">'+esc(b.n)+'</button>').join("");
   $$("#calNow .chp").forEach(b=>b.onclick=()=>openBird(b.dataset.id));
 }
-function render(){ if(view==="guide"){ renderGuide(); renderCalendar(); } if(view==="map"){ renderJournal(); initMap(); } if(view==="identify") updateIdButtons(); }
+function render(){ if(view==="guide"){ renderGuide(); renderCalendar(); } if(view==="map"){ renderJournal(); initMap(); } updateIdButtons(); }
 
 
 /* ===================== v0.5: Photo / video metadata (ported from ShroomDex v33) =====================
@@ -1694,17 +1743,24 @@ function matchAcoustic(a){
 const ID = { mode:"photo", photos:[null,null,null], video:null, frames:[], audio:null, matches:[], result:null, busy:false, rec:null };
 const SLOT_LABELS = ["Whole bird", "Plumage / wings", "Habitat / setting"];
 
+function syncIdCompact(){
+  const area=$("#idArea"); if(!area) return;
+  const compact = ID.mode==="photo" && !ID.photos.some(Boolean) && !ID.result && !ID.busy;
+  area.classList.toggle("nophoto", compact);
+}
 function idModeButtons(){
   $$("#idmodes button").forEach(b=>{ const on=b.dataset.m===ID.mode; b.classList.toggle("on",on); b.setAttribute("aria-pressed",on); });
   $("#idPhotoPane").hidden = ID.mode!=="photo";
   $("#idVideoPane").hidden = ID.mode!=="video";
   $("#idSoundPane").hidden = ID.mode!=="sound";
+  syncIdCompact();
 }
 function renderSlots(){
   $("#slots").innerHTML = SLOT_LABELS.map((l,i)=>'<div class="slot" data-i="'+i+'" role="button" tabindex="0" aria-label="Add photo: '+l+'">'+(ID.photos[i]?'<img src="'+ID.photos[i]+'" alt="'+l+' photo"><button class="x" data-i="'+i+'" aria-label="Remove photo">×</button>':'<svg aria-hidden="true"><use href="#i-camera"/></svg><span>'+l+'</span>')+'</div>').join("");
   $$("#slots .slot").forEach(s=>{ const pick=()=>{ if(ID.photos[+s.dataset.i]) return; $("#photoPick").dataset.slot=s.dataset.i; $("#photoPick").click(); };
     s.onclick=e=>{ if(e.target.classList.contains("x")) return; pick(); }; s.onkeydown=e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); pick(); } }; });
   $$("#slots .x").forEach(x=>x.onclick=e=>{ e.stopPropagation(); ID.photos[+x.dataset.i]=null; META.slots[+x.dataset.i]=null; renderSlots(); renderMetaPills(); });
+  syncIdCompact();
   updateIdButtons();
 }
 function renderFrames(){
@@ -1746,7 +1802,7 @@ async function addPhotoFiles(files, slot){
   for(const f of list){
     if(idx<0 || idx>2) idx = ID.photos.findIndex(p=>!p);
     if(idx<0) break;
-    try{ ID.photos[idx] = await shrinkImage(await fileToDataURL(f)); META.slots[idx]=null; notePhotoMeta(f, idx); }catch(e){ toast(e.message); }
+    try{ ID.photos[idx] = await shrinkImage(await fileToDataURL(f)); META.slots[idx]=null; await notePhotoMeta(f, idx); }catch(e){ toast(e.message); }
     idx = ID.photos.findIndex(p=>!p);
   }
   renderSlots();
@@ -2082,7 +2138,8 @@ function renderResult(){
    + (r.matches.length>1?'<div class="sec alt"><h4>Other possibilities</h4><div class="calls">'+r.matches.slice(1).map(m=>{ const x=BIRDS.find(y=>y.id===m.id); return '<div class="cmwrap"><button class="cm" data-id="'+m.id+'">'+birdBadge(m.id)+'<span style="flex:1"><b>'+esc(x.n)+'</b>'+(m.why?'<br><small>'+esc(m.why)+'</small>':'')+'</span>'+(m.pct!=null?'<span class="pc">'+m.pct+'%</span>':'')+'</button>'+callBtnHTML(m.id,"Hear Call","mini")+'</div>'; }).join("")+'</div></div>':'')
    + '<div class="brow"><button class="btn" id="saveSight">📍 Save to Sightings Map</button><button class="btn alt" id="openTop">Open in Dex</button></div>'
    + '<p class="note">AI suggestions can be wrong. Compare with the Dex entry before adding it to your life list.</p></div>';
-  $("#saveSight").onclick=()=>startSightingFromIdentify(top.id, thumb);
+  $("#saveSight").onclick=()=>{ if(MQ.on) mqToForm(top.id, thumb, false); else startSightingFromIdentify(top.id, thumb); };
+  syncIdCompact();
   $("#openTop").onclick=()=>openBird(top.id);
   $$("#idResult .cm").forEach(x=>x.onclick=()=>openBird(x.dataset.id));
   el.scrollIntoView({behavior:"smooth", block:"start"});
@@ -2094,7 +2151,7 @@ function resetIdentify(){
   clearMeta(); ID.video=null; ID.photos=[null,null,null]; ID.frames=[]; ID.audio=null; ID.result=null; ID.matches=[]; $("#idResult").innerHTML=""; $("#videoAudio").innerHTML=""; $("#soundAudio").innerHTML=""; renderFrames(); renderSlots(); setStatus(""); }
 /* After saving an identified bird: back to a fresh Identify screen with a short confirmation */
 function readyForNextId(birdId){
-  resetIdentify(); showView("identify");
+  resetIdentify(); showView("guide"); showDexSub("guide");
   const b=BIRDS.find(x=>x.id===birdId), el=$("#idSaved");
   el.innerHTML='<h3 style="margin-top:0">✓ '+esc(b?b.n:"Bird")+' saved. Ready for your next bird.</h3><p class="note">Add a photo, video or call below.</p><div class="brow" style="justify-content:center"><button type="button" class="btn alt sm" id="savedMap">See it on the map</button></div>';
   el.hidden=false; $("#savedMap").onclick=()=>{ el.hidden=true; showView("map"); };
@@ -2265,7 +2322,7 @@ function renderJournal(){
   $("#entries").innerHTML = log.length ? log.map(e=>{
     const b = BIRDS.find(x=>x.id===e.bird);
     return '<div class="entry" data-id="'+esc(e.id)+'">'+(e.thumb?'<img src="'+e.thumb+'" alt="Sighting photo">':'<img src="img/'+(b?b.id:"eagle")+'.webp" alt="">')+'<div class="t"><b>'+esc(b?b.n:e.bird)+'</b><small>'+fmtDate(e.date)+(e.time?' · '+esc(e.time):'')+' · '+esc(e.place)+(e.count?' · '+esc(e.count)+' seen':'')+(entryLL(e)?' · 📍':'')+'</small>'+(entryGpsLine(e)?'<span class="mg2">'+esc(entryGpsLine(e))+(e.season?' · '+esc(SEASON_LABEL[e.season]||e.season):'')+'</span>':'')+(e.notes?'<div class="nt">'+esc(e.notes)+'</div>':'')+'</div>'+(entryLL(e)?'<button class="x showpin" data-id="'+esc(e.id)+'" aria-label="Show on map" style="font-size:15px">📍</button>':'')+'<button class="x del" data-id="'+esc(e.id)+'" aria-label="Delete sighting">×</button></div>';
-  }).join("") : '<p class="empty">'+(all.length?'No sightings match these filters.':'No sightings yet. Log your first Ketchikan bird above, or save one from Identify.')+'</p>';
+  }).join("") : '<p class="empty">'+(all.length?'No sightings match these filters.':'No sightings yet. Log your first Ketchikan bird above, or save one from a photo.')+'</p>';
   $$("#entries .del").forEach(x=>x.onclick=()=>deleteSighting(x.dataset.id));
   $$("#entries .showpin").forEach(x=>x.onclick=()=>{ const e=getLog().find(y=>y.id===x.dataset.id); const ll=e&&entryLL(e); if(ll&&MAP){ MAP.setView(ll,14); $("#sightmap").scrollIntoView({behavior:"smooth"}); openEntryPopup(e); } });
   $("#lifecount").textContent = seen.size+" / "+BIRDS.length+" logged";
@@ -2304,7 +2361,7 @@ function openBirdPickPreview(id){
     '<div class="sec"><h4>'+icon("eye")+'Field ID</h4><p>'+esc(b.fid)+'</p></div>'+
     '<div class="sec"><h4>'+icon("call")+'Voice &amp; Call</h4><p>'+esc(b.call)+'</p></div>'+
     '</div>');
-  $("#pickYes").onclick=()=>{ $("#f-bird").value=id; updateBirdPick(); closeSheet(); setBirdPickOpen(false); };
+  $("#pickYes").onclick=()=>{ $("#f-bird").value=id; MQ.picked=true; updateBirdPick(); closeSheet(); setBirdPickOpen(false); };
   $("#pickBack").onclick=()=>{ closeSheet(); setBirdPickOpen(true); $("#ppickPanel").scrollIntoView({block:"nearest"}); };
 }
 function initBirdPicker(){
@@ -2330,6 +2387,7 @@ function initJournal(){
   $("#thumbPick").onchange=async e=>{ const f=e.target.files[0]; if(!f) return; try{ const pm=await photoMeta(f); SIGHT.pendingThumb=await makeThumb(await shrinkImage(await fileToDataURL(f), 800)); $("#thumbPrev").src=SIGHT.pendingThumb; $("#thumbPrev").hidden=false; const got=applyPhotoToForm(pm); toast(got==="gps"?"Photo added and pinned where it was taken.":got==="kept"?"Photo added. Your pin was kept.":"Photo added, but it has no location."); }catch(err){ toast(err.message);} e.target.value=""; };
   $("#logForm").onsubmit = e=>{
     e.preventDefault();
+    if(MQ.on && MQ.needPick && !MQ.picked){ toast("Pick the bird from the photo list first."); setBirdPickOpen(true); $("#ppickCur").scrollIntoView({behavior:"smooth", block:"center"}); return; }
     const placeSel = $("#f-place").value, other = $("#f-other").value.trim();
     const place = placeSel.startsWith("Other") ? (other||"Other") : placeSel==="__nopin__" ? (other||"Ketchikan area") : placeSel;
     const log = getLog();
@@ -2340,7 +2398,7 @@ function initJournal(){
     if(SIGHT.pendingThumb) ent.thumb=SIGHT.pendingThumb;
     metaEntryFields(ent, placeSel);
     log.push(ent);
-    if(save(LOG_KEY, log)){ const fromId=SIGHT.fromIdentify; const savedBird=ent.bird; $("#f-notes").value=""; $("#f-count").value=""; $("#f-time").value=""; $("#f-date").value=today(); if($("#f-habitat")) $("#f-habitat").value=""; $("#f-other").value=""; $("#f-place").value=$("#f-place").options[0].value; $("#otherWrap").hidden=true; PENDING=null; SIGHT.pendingThumb=null; SIGHT.fromIdentify=false; $("#thumbPrev").hidden=true; $("#pinInfo").textContent="No GPS pin yet. Use your location, drop a pin, or pick a Ketchikan spot."; resetMetaForm(); renderJournal(); renderGuide(); renderMarkers(true); if(fromId) readyForNextId(savedBird); else toast("Sighting saved to your map & log."); }
+    if(save(LOG_KEY, log)){ const fromId=SIGHT.fromIdentify; const savedBird=ent.bird; $("#f-notes").value=""; $("#f-count").value=""; $("#f-time").value=""; $("#f-date").value=today(); if($("#f-habitat")) $("#f-habitat").value=""; $("#f-other").value=""; $("#f-place").value=$("#f-place").options[0].value; $("#otherWrap").hidden=true; PENDING=null; SIGHT.pendingThumb=null; SIGHT.fromIdentify=false; $("#thumbPrev").hidden=true; $("#pinInfo").textContent="No GPS pin yet. Use your location, drop a pin, or pick a Ketchikan spot."; resetMetaForm(); renderJournal(); renderGuide(); renderMarkers(true); if(MQ.on && MQ.fromMap) mqSaved(ent); else if(fromId) readyForNextId(savedBird); else toast("Sighting saved to your map & log."); }
   };
   $("#f-place").onchange = ()=>{ $("#otherWrap").hidden = !($("#f-place").value.startsWith("Other")||$("#f-place").value==="__nopin__"); };
 }
@@ -2395,8 +2453,105 @@ function showDexSub(which){
   if(which==="cal") renderCalendar();
 }
 
+
+/* ===================== v0.12: Map photo buttons (camera & multi-photo upload, matching ShroomDex & FloraDex) ===================== */
+const MQ = { on:false, fromMap:false, q:[], n:0, i:0, saved:[], skipped:0, needPick:false, picked:false, cur:null };
+function mqLabel(){ return MQ.n>1 ? "Photo "+MQ.i+" of "+MQ.n : ""; }
+function mqRenderBars(){
+  const show = MQ.on && MQ.n>1;
+  ["#mqBarId","#mqBarMap"].forEach(sel=>{
+    const el=$(sel); if(!el) return;
+    if(!show){ el.hidden=true; el.innerHTML=""; return; }
+    el.hidden=false;
+    el.innerHTML='<b>'+mqLabel()+'</b><span class="note" style="flex:1">'+(MQ.saved.length?MQ.saved.length+" saved so far":"Nothing is saved until you confirm it")+'</span><div class="mqbtns"><button type="button" class="btn alt sm mqSkip">Skip this photo</button><button type="button" class="btn alt sm mqStop">Stop</button></div>';
+    el.querySelector(".mqSkip").onclick=()=>mqSkip();
+    el.querySelector(".mqStop").onclick=()=>mqStop();
+  });
+}
+function mqStart(files, fromMap){
+  files = files.filter(Boolean); if(!files.length) return;
+  if(MQ.on){ MQ.q.push(...files); MQ.n += files.length; mqRenderBars(); toast(files.length+" more photo"+(files.length>1?"s":"")+" added"); return; }
+  MQ.on=true; MQ.fromMap=fromMap; MQ.q=files.slice(); MQ.n=files.length; MQ.i=0; MQ.saved=[]; MQ.skipped=0;
+  mqNext();
+}
+async function mqNext(){
+  MQ.needPick=false; MQ.picked=false; MQ.cur=null;
+  if(!MQ.q.length){ mqFinish(); return; }
+  const f=MQ.q.shift(); MQ.i++;
+  ID.mode="photo"; idModeButtons();
+  resetIdentify(); $("#idSaved").hidden=true;
+  if(!(/^image\//.test(f.type) || /\.(jpe?g|png|heic|heif|webp)$/i.test(f.name||""))){ toast("Could not read "+(f.name||"that photo")+", skipped."); MQ.skipped++; setTimeout(mqNext, 1200); return; }
+  await addPhotoFiles([f], 0);
+  if(!ID.photos[0]){ MQ.skipped++; setTimeout(mqNext, 800); return; }
+  MQ.cur=f;
+  showView("guide"); showDexSub("guide");
+  mqRenderBars();
+  if(getKey() && navigator.onLine){ await runIdentify("photo"); mqAfterResult(); }
+  else mqManual(getKey() ? "You are offline, so the photo can't be auto-identified." : "No auto-identify key is saved, so this photo can't be auto-identified.");
+  mqRenderBars();
+}
+function mqManual(why){
+  const el=$("#idResult");
+  const thumb=ID.photos.find(Boolean);
+  el.innerHTML='<div class="jpage result mqmanual"><h3 style="margin-top:0">Choose the bird yourself</h3>'+(thumb?'<img class="rp" src="'+thumb+'" alt="Your bird photo" style="max-height:220px;object-fit:contain;display:block;margin:0 auto 8px">':'')+'<p class="mqnote">'+esc(why)+' You can still pick the bird from the photo list and save it. Its date and location come from the photo.</p><div class="brow"><button class="btn" id="mqPick">📍 Choose bird &amp; save to Sightings Map</button></div></div>';
+  $("#mqPick").onclick=()=>mqToForm(null, thumb, true);
+  setStatus("");
+  syncIdCompact();
+}
+function mqAfterResult(){
+  const el=$("#idResult");
+  if(!ID.result || !$("#saveSight")){
+    const why = ID.result ? "No clear match for this photo." : ($("#idStatus").textContent || "The photo could not be auto-identified.");
+    const thumb=ID.photos.find(Boolean);
+    el.insertAdjacentHTML("beforeend", '<div class="jpage mqmanual"><p class="mqnote">'+esc(why)+' You can still pick the bird from the photo list and save it.</p><div class="brow"><button class="btn" id="mqPick">📍 Choose bird &amp; save to Sightings Map</button></div></div>');
+    $("#mqPick").onclick=()=>mqToForm(null, thumb, true);
+  }
+}
+function mqToForm(id, thumb, needPick){
+  startSightingFromIdentify(id || $("#f-bird").value, thumb);
+  MQ.needPick=!!needPick; MQ.picked=false;
+  if(needPick){ setBirdPickOpen(true); $("#ppickCur").scrollIntoView({behavior:"smooth", block:"center"}); toast("Pick the bird from the photo list, then save."); }
+  mqRenderBars();
+}
+function mqSkip(){ if(!MQ.on) return; MQ.skipped++; toast("Photo skipped, nothing saved."); mqNext(); }
+function mqStop(){
+  if(!MQ.on) return;
+  const left=MQ.q.length+1; MQ.q=[];
+  toast("Stopped. "+left+" photo"+(left>1?"s":"")+" not saved.");
+  mqFinish();
+}
+function mqSaved(ent){
+  MQ.saved.push(ent.id);
+  const b=BIRDS.find(x=>x.id===ent.bird);
+  if(MQ.q.length){ toast((b?b.n:"Sighting")+" saved."); mqNext(); return; }
+  mqFinish(b?b.n:null);
+}
+function mqFinish(lastName){
+  const saved=MQ.saved.slice(), fromMap=MQ.fromMap, n=MQ.n;
+  MQ.on=false; MQ.q=[]; MQ.needPick=false; MQ.picked=false; MQ.cur=null;
+  mqRenderBars();
+  resetIdentify();
+  if(fromMap){
+    showView("map");
+    const log=getLog(); const pts=saved.map(id=>log.find(e=>e.id===id)).filter(e=>e && typeof e.lat==="number" && typeof e.lng==="number");
+    if(MAP && pts.length){ try{ if(pts.length===1) MAP.setView([pts[0].lat, pts[0].lng], Math.max(MAP.getZoom(),14)); else MAP.fitBounds(pts.map(e=>[e.lat,e.lng]), {padding:[40,40], maxZoom:15}); }catch(e){} }
+    setTimeout(()=>{ const w=$("#mapWrap"); if(w) w.scrollIntoView({behavior:"smooth", block:"center"}); }, 60);
+    toast(saved.length ? (n>1 ? saved.length+" of "+n+" photos saved to your map." : (lastName||"Sighting")+" saved to your map.") : "No photos saved.");
+  } else {
+    if(saved.length && n<=1) readyForNextId(log_last_bird(saved));
+    else { showView("guide"); showDexSub("guide"); toast(saved.length ? saved.length+" of "+n+" photos saved." : "No photos saved."); }
+  }
+}
+function log_last_bird(saved){ const e=getLog().find(x=>x.id===saved[saved.length-1]); return e?e.bird:null; }
+function initMapPhotos(){
+  $("#mapCam").onclick=()=>$("#mapCamFile").click();
+  $("#mapUp").onclick=()=>$("#mapUpFile").click();
+  $("#mapCamFile").onchange=e=>{ const f=e.target.files[0]; e.target.value=""; if(f) mqStart([f], true); };
+  $("#mapUpFile").onchange=e=>{ const fs=[...e.target.files]; e.target.value=""; if(fs.length) mqStart(fs, true); };
+}
+
 document.addEventListener("DOMContentLoaded", ()=>{
-  initCommon(); initJournal(); initIdentify(); initSettings();
+  initCommon(); initJournal(); initIdentify(); initSettings(); initMapPhotos();
   $$("#dexSeg button").forEach(b=>b.onclick=()=>showDexSub(b.dataset.sub));
   $("#videoBtn").onclick=()=>$("#videoPick").click();
   $("#audioBtn").onclick=()=>$("#audioPick").click();
