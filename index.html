@@ -2428,6 +2428,7 @@ function initSettings(){
   $("#keyTest").onclick=async()=>{ const k=getKey(); if(!k){ ks.textContent="No key saved yet."; return; } ks.textContent="Testing…";
     try{ const r=await fetch("https://api.anthropic.com/v1/models?limit=1",{headers:{"x-api-key":k,"anthropic-version":"2023-06-01","anthropic-dangerous-direct-browser-access":"true"}}); const j=await r.json().catch(()=>({})); ks.textContent=r.ok?"✅ Key is working.":"Key test failed: "+((j.error&&j.error.message)||("HTTP "+r.status)); }catch(e){ ks.textContent="Could not reach Anthropic ("+(e.message||e)+")."; } };
   $("#keyRemove").onclick=()=>{ try{ localStorage.removeItem(KEY_STORE); }catch(e){} showKey(); updateIdButtons(); toast("Key removed from this device."); };
+  $("#exportBtn").onclick=()=>{ download(APP_CONFIG.storageKey+"-sightings-"+today()+".json", JSON.stringify({app:APP_CONFIG.name, type:"birddex-sightings", exported:new Date().toISOString(), sightings:getLog()},null,2)); toast("Sightings exported."); };
   $("#backupExport").onclick=()=>{ download(APP_CONFIG.storageKey+"-backup-"+today()+".json", JSON.stringify(backupObject(),null,2)); toast("Backup exported (your API key is never included)."); };
   $("#backupImport").onclick=()=>$("#backupFile").click();
   $("#backupFile").onchange=async e=>{
